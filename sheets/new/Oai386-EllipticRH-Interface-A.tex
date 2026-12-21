@@ -1,0 +1,46 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=0.95in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\hypersetup{colorlinks=true,linkcolor=blue!60!black,urlcolor=blue!60!black}
+\newcommand{\code}[1]{\texttt{\nolinkurl{#1}}}
+\title{\textbf{Oai386-EllipticRH-Interface-A: Elliptic RH Comparator Boundary}\\[4pt]\large Audit of HW.RankBound, HW.EllipticRH, and HW.Radial over Re(s) = 1}
+\author{Enter Calculus Companion Programme --- Documentary Audit Record}
+\date{2026-12-21}
+\begin{document}
+\maketitle
+\begin{center}
+\fbox{\parbox{0.92\textwidth}{\small
+\textbf{Sheet ID:} \code{Oai386-EllipticRH-Interface-A} \quad|\quad
+\textbf{Version:} \code{v1.0} \quad|\quad
+\textbf{Workstream:} Workstream C (New Companion Sheet)\\[2pt]
+\textbf{Epistemic Lock:} \code{BAR_INCREMENT = 0}; \code{wired = false}; \code{declaredPath = null}; \code{Host C} not created; \code{O.1/H3/A1--A3} \code{NOT_CLOSED}; \code{XV-B} closed; \code{XVI-N} undischarged; \code{No external clock} \code{OPEN}; \code{time-machine bar} \code{0 of 3}; \code{Cortical register} \code{0 of 3}.\\
+\textbf{Source Anchor:} \code{openai/math} commit \code{25d68c071b4859f800ddbe07a3d51f37830104d2} (Scope Document 386); MIT verification \code{https://math.mit.edu/~drew/openai-bsd/} (updated 2026-12-20 22:42 UTC; 48/48 checks pass across 6 challenges).
+}}
+\end{center}
+\vspace{6pt}
+
+\section{MIT-Extracted EllipticRH Interface}
+\code{EllipticRH.lean} is extracted by MIT from \code{OAI.NumberTheory.EllipticRank.arithmetic} and \code{RankCircuits/Arithmetic.lean} and shares the 1,152 MB \code{BSD} export closure (\code{c2327151e29c760b517d08201c5c254d08d567b52db6d2eed7fefb0361396481}). It proves three main theorems:
+\begin{itemize}
+  \item \code{HW.RankBound}: analytic rank upper bound derived from the explicit formula for $L(E, s)$.
+  \item \code{HW.EllipticRH}: critical-line zero localization for $L(E, s)$ on $\operatorname{Re}(s) = 1$ (analytic normalization).
+  \item \code{HW.Radial}: radial non-vanishing / boundary behavior along the critical strip.
+\end{itemize}
+
+\section{Interface Audit Findings}
+\begin{enumerate}
+  \item \textbf{Modularity Dependency:} \code{CompletionExistence} relies on internal modularity modules rather than a Mathlib-native Breuil--Conrad--Diamond--Taylor (BCDT) theorem. This places the interface at Fidelity Tier-2 Amber ($F_2$) pending human audit of the internal modularity bridge.
+  \item \textbf{Distinctness from Prior OpenAI Runs:} Scope Document 386 (\code{EllipticRH}) is strictly distinct from the 20 Nov 2026 $\zeta$-RH / Dirichlet GRH run and the 12 Dec 2026 Dedekind ERH run (Family 384, commit \code{0a7d702b}).
+  \item \textbf{Unconditional Number-Theoretic Consequence:} Contingent on human audit of \code{CompletionExistence}, \code{HW.EllipticRH} removes conditional GRH/ERH hypotheses from Mestre--Nagao Frobenius-trace estimates $S_N(E) = \sum_{p \le N} (-a_p(E) + 2) \log(p)/p$ and analytic rank certification.
+\end{enumerate}
+
+\section*{Quarantine \& Reproducibility Attestation}
+All external \code{openai/math} and MIT verification records cited in this sheet are strictly quarantined as documentary records. No premise, axiom, or definition from Scope Document 386 is silently imported into Ngo Cheung's conical or quantum-gravity Enter sheets. Machine verification is anchored to Lean \code{v4.34.1}, Mathlib \code{d13f23b723b8a846827a245b89c10fc7d3f11612}, whitelisted axioms \{\code{propext}, \code{Classical.choice}, \code{Quot.sound}\}, and \code{registry/SHA256SUMS.openai-bsd}.
+\end{document}

@@ -1,0 +1,44 @@
+{
+  "repository": "enter-oai386-crypto-verification",
+  "generated_date": "2026-12-21",
+  "epistemic_locks": {
+    "BAR_INCREMENT": 0,
+    "wired": false,
+    "declaredPath": null,
+    "Host_C_created": false,
+    "O1_H3_A1_A3": "NOT_CLOSED",
+    "XV_B_opened": false,
+    "XVI_N_discharged": false,
+    "No_external_clock": "OPEN",
+    "time_machine_bar": "0 of 3",
+    "Cortical_register": "0 of 3"
+  },
+  "master": [
+    "sheets/master/Oai386-Enter-Crypto-Verification-Plan.tex"
+  ],
+  "workstream_a_upgrades": [
+    "sheets/upgrades/Oai384-A-v3.tex",
+    "sheets/upgrades/Oai014-015-023-203-AutoDVR-Lean-A-v3.12.tex",
+    "sheets/upgrades/Oai003-GRH-Audit-A-v3.12.tex",
+    "sheets/upgrades/Oai029-Artin-Audit-A-v3.12.tex",
+    "sheets/upgrades/Enter-GRH-Lean-Interface-A-v6.tex",
+    "sheets/upgrades/Enter-Formal-Hygiene-A-v6.tex",
+    "sheets/upgrades/FP-Fidelity-Comparator-0-v3.12.tex",
+    "sheets/upgrades/Enter-VPVNP-Lean-Comparator-Refresh-A-v6.tex",
+    "sheets/upgrades/Math08-A-v3.tex",
+    "sheets/upgrades/FP-Meta-Ledger-0-v3.12.tex",
+    "sheets/upgrades/Enter-DeepMind-Corpus-Record-A-v6.tex",
+    "sheets/upgrades/X-Spec-A-v3.tex",
+    "sheets/upgrades/X-Auto-A-v3.tex"
+  ],
+  "workstream_b_index_patch": [
+    "sheets/upgrades/OpenAI-v2.tex"
+  ],
+  "workstream_c_new_sheets": [
+    "sheets/new/Oai386-BSD-Audit-A.tex",
+    "sheets/new/Oai386-EllipticRH-Interface-A.tex",
+    "sheets/new/Oai386-Sha-Tate-Audit-A.tex",
+    "sheets/new/Enter-Lean-Export-Verifier-0.tex",
+    "sheets/new/Oai386-Crypto-Boundary-A.tex"
+  ]
+}

@@ -1,0 +1,4 @@
+Enter.ComparatorChallenges.kfi_fidelity_ceiling
+propext
+Quot.sound
+Classical.choice

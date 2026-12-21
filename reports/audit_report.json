@@ -1,0 +1,249 @@
+{
+  "bar_increment": 0,
+  "pinned_commit": "25d68c071b4859f800ddbe07a3d51f37830104d2",
+  "lattice_audit": {
+    "Mathlib.v4.34.1": {
+      "local": [
+        3,
+        3,
+        3
+      ],
+      "effective": [
+        3,
+        3,
+        3
+      ]
+    },
+    "Oai386.BSD": {
+      "local": [
+        3,
+        3,
+        3
+      ],
+      "effective": [
+        3,
+        3,
+        3
+      ]
+    },
+    "Oai386.EllipticRH": {
+      "local": [
+        3,
+        2,
+        3
+      ],
+      "effective": [
+        3,
+        2,
+        3
+      ]
+    },
+    "Oai386.FunctionFieldBSD": {
+      "local": [
+        3,
+        1,
+        3
+      ],
+      "effective": [
+        3,
+        1,
+        3
+      ]
+    },
+    "Oai386.ShaAV": {
+      "local": [
+        3,
+        2,
+        3
+      ],
+      "effective": [
+        3,
+        2,
+        3
+      ]
+    },
+    "Oai386.ShaFiniteness": {
+      "local": [
+        3,
+        3,
+        3
+      ],
+      "effective": [
+        3,
+        3,
+        3
+      ]
+    },
+    "Oai386.StrongBSD_Q": {
+      "local": [
+        0,
+        0,
+        0
+      ],
+      "effective": [
+        0,
+        0,
+        0
+      ]
+    },
+    "Oai386.SymPowerRH_m_ge_2": {
+      "local": [
+        0,
+        0,
+        0
+      ],
+      "effective": [
+        0,
+        0,
+        0
+      ]
+    },
+    "Oai386.TateDivisorsSurface": {
+      "local": [
+        3,
+        1,
+        3
+      ],
+      "effective": [
+        3,
+        1,
+        3
+      ]
+    },
+    "ZK.Groth16Verifier": {
+      "local": [
+        3,
+        3,
+        3
+      ],
+      "effective": [
+        3,
+        1,
+        3
+      ]
+    },
+    "ZK.PoseidonWrapper_Tier3": {
+      "local": [
+        3,
+        1,
+        3
+      ],
+      "effective": [
+        3,
+        1,
+        3
+      ]
+    }
+  },
+  "bsd_attestation": {
+    "passed": true,
+    "errors": []
+  },
+  "mutation_audit": {
+    "baseline": {
+      "passed": true,
+      "failures": []
+    },
+    "drop-edge": {
+      "detected": true,
+      "failures": [
+        "T2: edge in export missing from explorer (+1): ('Oai386.TateDivisorsSurface', 'Oai386.FunctionFieldBSD')",
+        "T4: dependency cone mismatch at root Oai386.FunctionFieldBSD (symdiff=2)"
+      ]
+    },
+    "add-edge": {
+      "detected": true,
+      "failures": [
+        "T2: displayed edge with no reference in export (+1): ('Oai386.ShaAV', 'Oai386.BSD')",
+        "T4: dependency cone mismatch at root Oai386.BSD (symdiff=1)",
+        "T4: dependency cone mismatch at root Oai386.EllipticRH (symdiff=1)"
+      ]
+    },
+    "axiom-smuggle": {
+      "detected": true,
+      "failures": [
+        "T4: unpermitted axiom/token in Oai386.BSD: ['native_decide']"
+      ]
+    },
+    "tier-spoof": {
+      "detected": true,
+      "failures": [
+        "T1: local KFI vector spoofed on Oai386.FunctionFieldBSD: VerificationVector(kernel=3, fidelity=3, isolation=3) != VerificationVector(kernel=3, fidelity=1, isolation=3)"
+      ]
+    },
+    "hash-tamper": {
+      "detected": true,
+      "failures": [
+        "T3: SHA256 mismatch for BSD-solution.ndjson.zst"
+      ]
+    }
+  },
+  "elliptic_curves_mestre_nagao_X200": [
+    {
+      "label": "11a1",
+      "known_rank": 0,
+      "primes_used": 45,
+      "mestre_nagao_sum": -2.197981,
+      "trace_log_sum": -18.434248,
+      "erh_error_scale": 108.840883,
+      "max_hasse_ratio": 0.870063,
+      "hasse_bound_holds": true
+    },
+    {
+      "label": "37a1",
+      "known_rank": 1,
+      "primes_used": 45,
+      "mestre_nagao_sum": 1.59321,
+      "trace_log_sum": -145.524156,
+      "erh_error_scale": 125.995614,
+      "max_hasse_ratio": 0.93576,
+      "hasse_bound_holds": true
+    },
+    {
+      "label": "389a1",
+      "known_rank": 2,
+      "primes_used": 46,
+      "mestre_nagao_sum": 5.789408,
+      "trace_log_sum": -365.314119,
+      "erh_error_scale": 159.267271,
+      "max_hasse_ratio": 0.944911,
+      "hasse_bound_holds": true
+    }
+  ],
+  "tunnell_congruent_numbers": {
+    "1": false,
+    "2": false,
+    "3": false,
+    "5": true,
+    "6": true,
+    "7": true,
+    "10": false,
+    "13": true,
+    "14": true,
+    "15": true,
+    "21": true,
+    "34": true
+  },
+  "crypto_boundary": {
+    "SHA-256": {
+      "threatened_by_openai_bsd": false,
+      "classical_preimage_bits": 256,
+      "quantum_preimage_bits": 128,
+      "classical_collision_bits": 128,
+      "reason": "64-round ARX bitwise Boolean diffusion; zero reduction to elliptic curves over Q or L-functions."
+    },
+    "ECC_ECDLP_secp256k1": {
+      "threatened_by_openai_bsd": false,
+      "classical_attack_bits": 128,
+      "reason": "ECDLP operates over finite field F_p; Weak BSD governs global rank over Q and provides no low-height lift oracle."
+    },
+    "RSA_2048": {
+      "threatened_by_openai_bsd": false,
+      "reason": "Integer factorization / ECM L_p[1/2, sqrt(2)] has no polynomial reduction from Weak BSD, Sha finiteness, or EllipticRH."
+    },
+    "ML_KEM_Lattices": {
+      "threatened_by_openai_bsd": false,
+      "reason": "Module-LWE / SIS lattice hardness is independent of arithmetic geometry over Q or F_q(C)."
+    }
+  }
+}

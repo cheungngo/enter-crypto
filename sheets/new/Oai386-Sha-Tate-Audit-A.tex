@@ -1,0 +1,59 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=0.95in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\hypersetup{colorlinks=true,linkcolor=blue!60!black,urlcolor=blue!60!black}
+\newcommand{\code}[1]{\texttt{\nolinkurl{#1}}}
+\title{\textbf{Oai386-Sha-Tate-Audit-A: Sha Finiteness, Function-Field BSD, and Tate Conjecture}\\[4pt]\large Tier-1/Tier-2/Tier-3 Fidelity Classification Across Four Remaining Challenges}
+\author{Enter Calculus Companion Programme --- Documentary Audit Record}
+\date{2026-12-21}
+\begin{document}
+\maketitle
+\begin{center}
+\fbox{\parbox{0.92\textwidth}{\small
+\textbf{Sheet ID:} \code{Oai386-Sha-Tate-Audit-A} \quad|\quad
+\textbf{Version:} \code{v1.0} \quad|\quad
+\textbf{Workstream:} Workstream C (New Companion Sheet)\\[2pt]
+\textbf{Epistemic Lock:} \code{BAR_INCREMENT = 0}; \code{wired = false}; \code{declaredPath = null}; \code{Host C} not created; \code{O.1/H3/A1--A3} \code{NOT_CLOSED}; \code{XV-B} closed; \code{XVI-N} undischarged; \code{No external clock} \code{OPEN}; \code{time-machine bar} \code{0 of 3}; \code{Cortical register} \code{0 of 3}.\\
+\textbf{Source Anchor:} \code{openai/math} commit \code{25d68c071b4859f800ddbe07a3d51f37830104d2} (Scope Document 386); MIT verification \code{https://math.mit.edu/~drew/openai-bsd/} (updated 2026-12-20 22:42 UTC; 48/48 checks pass across 6 challenges).
+}}
+\end{center}
+\vspace{6pt}
+
+\section{Challenge Inventory and Fidelity Tiers}
+Beyond \code{BSD.lean} and \code{EllipticRH.lean}, MIT verified four additional Scope Document 386 challenges (8/8 checks each):
+
+\begin{center}
+\small
+\begin{tabular}{llllr}
+\toprule
+\textbf{Challenge} & \textbf{Theorem / Constant} & \textbf{Tier} & \textbf{Modules / LOC} & \textbf{zst Size} \\
+\midrule
+\code{ShaFiniteness.lean} & \code{finite\_tateShafarevich} & Tier-1 Gold ($F_1$) & 4,946 / 485,093 & 481 MB \\
+\code{ShaAV.lean} & \code{SAV.AbVar.finite\_tateShafarevich} & Tier-2 Amber ($F_2$) & 5,493 / 531,495 & 516 MB \\
+\code{FunctionFieldBSD.lean} & \code{birch\_swinnerton\_dyer} & Tier-3 Red ($F_3$) & 3,585 / 558,412 & 374 MB \\
+\code{TateDivisorsSurface.lean} & \code{tate\_divisors\_surface} & Tier-3 Red ($F_3$) & shared closure & 308 MB \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{SHA-256 Digest Ledger}
+\begin{itemize}
+  \item \code{ShaFiniteness}: \code{291ab590fd748af1b8f23fff9f30e86acddb560ba9410667ceb555ffb9b04c9d}
+  \item \code{ShaAV}: \code{82c56ed6e2e13e3414312d834295316515d08b7b3b340f768e44ee5d2dd50413}
+  \item \code{FunctionFieldBSD}: \code{1d2f1b45baf6758c6441a0f3f5492e176dd68f59f48bf6485e24c82a2cb7d7fd}
+  \item \code{TateDivisorsSurface}: \code{472c6b123c82a02306e8a686cfc14da02f0ab6c4d9cc56688880d06850b55f6f}
+\end{itemize}
+
+\section{Audit Notes on Tier-2 and Tier-3 Wrappers}
+\code{ShaFiniteness.lean} directly binds to Mathlib's \code{WeierstrassCurve.Affine.Rat} and achieves Tier-1 Gold ($F_1$). By contrast, \code{ShaAV.lean} relies on a custom \code{SAV.AbVar} wrapper (Tier-2 Amber), while \code{FunctionFieldBSD.lean} (753-line existential interface) and \code{TateDivisorsSurface.lean} (351-line existential interface, covering both \code{tate\_divisors\_surface} and \code{tate\_divisors\_surface\_integral}) require full human existential-witness audits before their semantic equivalence to standard arithmetic geometry statements can be certified (Tier-3 Red).
+
+\section*{Quarantine \& Reproducibility Attestation}
+All external \code{openai/math} and MIT verification records cited in this sheet are strictly quarantined as documentary records. No premise, axiom, or definition from Scope Document 386 is silently imported into Ngo Cheung's conical or quantum-gravity Enter sheets. Machine verification is anchored to Lean \code{v4.34.1}, Mathlib \code{d13f23b723b8a846827a245b89c10fc7d3f11612}, whitelisted axioms \{\code{propext}, \code{Classical.choice}, \code{Quot.sound}\}, and \code{registry/SHA256SUMS.openai-bsd}.
+\end{document}

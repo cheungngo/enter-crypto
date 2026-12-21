@@ -1,0 +1,53 @@
+schema_version: "ADR-004-v2"
+bar_increment: 0
+standing_locks:
+  wired: false
+  declaredPath: null
+  host_c_created: false
+  o1_status: "NOT_CLOSED"
+  xv_b_opened: false
+  xvi_n_discharged: false
+  no_external_clock: "OPEN"
+  time_machine_bar: "0 of 3"
+  cortical_register: "0 of 3"
+pinned_sources:
+  openai_math_commit: "25d68c071b4859f800ddbe07a3d51f37830104d2"
+  formal_conjectures_commit: "6d4b1f312c615f635929deee443bc13ca01d6110"
+  mathlib_commit: "d13f23b723b8a846827a245b89c10fc7d3f11612"
+  mit_verification_utc: "2026-12-20T22:42:00Z"
+  mit_checks_passed: "48/48"
+permitted_axioms:
+  - propext
+  - Quot.sound
+  - Classical.choice
+external_challenges:
+  - id: "Oai386.BSD"
+    theorem: "WeierstrassCurve.Affine.Rat.weakBSD"
+    sha256_zst: "c2327151e29c760b517d08201c5c254d08d567b52db6d2eed7fefb0361396481"
+    kfi: [3, 3, 3]
+    fidelity_tier: "Tier-1-Gold"
+  - id: "Oai386.EllipticRH"
+    theorem: "OAI.NumberTheory.EllipticRank.arithmetic"
+    sha256_zst: "c2327151e29c760b517d08201c5c254d08d567b52db6d2eed7fefb0361396481"
+    kfi: [3, 2, 3]
+    fidelity_tier: "Tier-1-2"
+  - id: "Oai386.ShaFiniteness"
+    theorem: "WeierstrassCurve.Affine.Rat.finite_tateShafarevich"
+    sha256_zst: "291ab590fd748af1b8f23fff9f30e86acddb560ba9410667ceb555ffb9b04c9d"
+    kfi: [3, 3, 3]
+    fidelity_tier: "Tier-1-Gold"
+  - id: "Oai386.ShaAV"
+    theorem: "SAV.AbVar.finite_tateShafarevich"
+    sha256_zst: "82c56ed6e2e13e3414312d834295316515d08b7b3b340f768e44ee5d2dd50413"
+    kfi: [3, 2, 3]
+    fidelity_tier: "Tier-2-Amber"
+  - id: "Oai386.FunctionFieldBSD"
+    theorem: "OAI.ArithmeticGeometry.FunctionField.Comparator.birch_swinnerton_dyer"
+    sha256_zst: "1d2f1b45baf6758c6441a0f3f5492e176dd68f59f48bf6485e24c82a2cb7d7fd"
+    kfi: [3, 1, 3]
+    fidelity_tier: "Tier-3-Red"
+  - id: "Oai386.TateDivisorsSurface"
+    theorem: "OAI.ArithmeticGeometry.FunctionField.Comparator.tate_divisors_surface"
+    sha256_zst: "472c6b123c82a02306e8a686cfc14da02f0ab6c4d9cc56688880d06850b55f6f"
+    kfi: [3, 1, 3]
+    fidelity_tier: "Tier-3-Red"

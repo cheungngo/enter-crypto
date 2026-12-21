@@ -1,0 +1,13 @@
+{
+  "challenge_module": "ComparatorChallenges.EnterFiniteCert",
+  "solution_module": "Enter.Solutions.EnterFiniteCert",
+  "theorem_names": [
+    "Enter.ComparatorChallenges.kfi_fidelity_ceiling"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

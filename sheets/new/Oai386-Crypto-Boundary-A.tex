@@ -1,0 +1,54 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=0.95in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\hypersetup{colorlinks=true,linkcolor=blue!60!black,urlcolor=blue!60!black}
+\newcommand{\code}[1]{\texttt{\nolinkurl{#1}}}
+\title{\textbf{Oai386-Crypto-Boundary-A: Cryptographic Non-Threat \& Defensive Transfer Ledger}\\[4pt]\large Separating SHA-256/ECC/RSA/Lattice Non-Impact from ZK Verification and Number-Theoretic Bounds}
+\author{Enter Calculus Companion Programme --- Documentary Audit Record}
+\date{2026-12-21}
+\begin{document}
+\maketitle
+\begin{center}
+\fbox{\parbox{0.92\textwidth}{\small
+\textbf{Sheet ID:} \code{Oai386-Crypto-Boundary-A} \quad|\quad
+\textbf{Version:} \code{v1.0} \quad|\quad
+\textbf{Workstream:} Workstream C (New Companion Sheet)\\[2pt]
+\textbf{Epistemic Lock:} \code{BAR_INCREMENT = 0}; \code{wired = false}; \code{declaredPath = null}; \code{Host C} not created; \code{O.1/H3/A1--A3} \code{NOT_CLOSED}; \code{XV-B} closed; \code{XVI-N} undischarged; \code{No external clock} \code{OPEN}; \code{time-machine bar} \code{0 of 3}; \code{Cortical register} \code{0 of 3}.\\
+\textbf{Source Anchor:} \code{openai/math} commit \code{25d68c071b4859f800ddbe07a3d51f37830104d2} (Scope Document 386); MIT verification \code{https://math.mit.edu/~drew/openai-bsd/} (updated 2026-12-20 22:42 UTC; 48/48 checks pass across 6 challenges).
+}}
+\end{center}
+\vspace{6pt}
+
+\section{Cryptanalytic Non-Threat Assessment}
+Neither Weak BSD nor EllipticRH provides any polynomial-time or sub-exponential attack against deployed symmetric or public-key cryptography:
+\begin{center}
+\small
+\begin{tabular}{lll}
+\toprule
+\textbf{Cryptographic Primitive} & \textbf{Hardness Assumption} & \textbf{Impact of openai-bsd} \\
+\midrule
+SHA-256 / SHA-3 & ARX / sponge diffusion & None (orthogonal to $L$-functions) \\
+ECC (secp256k1, Curve25519) & ECDLP over $\mathbb{F}_p$ & None (BSD studies $\mathbb{Q}$-rank, not $\mathbb{F}_p$ discrete logs) \\
+BLS12-381 Pairings & Bilinear Diffie--Hellman & None (no pairing inversion or MOV reduction) \\
+RSA & Integer factorization & None (no factoring speedup from elliptic $L$-zeros) \\
+ML-KEM / ML-DSA & Module-LWE / SIS & None (post-quantum lattice problems unaffected) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Defensive Cryptographic \& ZK Transfer}
+\begin{enumerate}
+  \item \textbf{Zero-Trust ZK \& Elliptic-Curve Verification:} Sutherland's 7-layer pipeline directly audits Lean formalizations of \code{secp256k1}, \code{Curve25519}, \code{BLS12-381}, \code{ML-KEM}, and ZK-SNARK/STARK AIR/R1CS circuits without trusting prover build scripts or caches.
+  \item \textbf{Unconditional Computational Number Theory:} If \code{EllipticRH} and \code{Weak BSD} pass human audit, Tunnell's congruent-number criterion becomes unconditional and Frobenius-trace / rank-certification bounds eliminate conditional RH/BSD assumptions in special-curve generation tooling.
+\end{enumerate}
+
+\section*{Quarantine \& Reproducibility Attestation}
+All external \code{openai/math} and MIT verification records cited in this sheet are strictly quarantined as documentary records. No premise, axiom, or definition from Scope Document 386 is silently imported into Ngo Cheung's conical or quantum-gravity Enter sheets. Machine verification is anchored to Lean \code{v4.34.1}, Mathlib \code{d13f23b723b8a846827a245b89c10fc7d3f11612}, whitelisted axioms \{\code{propext}, \code{Classical.choice}, \code{Quot.sound}\}, and \code{registry/SHA256SUMS.openai-bsd}.
+\end{document}

@@ -1,0 +1,13 @@
+{
+  "challenge_module": "ComparatorChallenges.CryptoSpec",
+  "solution_module": "Enter.Solutions.CryptoSpec",
+  "theorem_names": [
+    "Enter.CryptoChallenges.r1cs_boolean_sound"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

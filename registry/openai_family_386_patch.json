@@ -1,0 +1,72 @@
+{
+  "catalog_before": {
+    "manuscripts": 752,
+    "families": 385
+  },
+  "catalog_after": {
+    "manuscripts": 756,
+    "families": 386
+  },
+  "commit": "25d68c071b4859f800ddbe07a3d51f37830104d2",
+  "bar_increment": 0,
+  "entries": [
+    {
+      "id": "386-01",
+      "title": "On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over Q",
+      "pages": 896,
+      "lean_status": "formalized_weak_bsd_only",
+      "mit_checks": "8/8 pass",
+      "related_existing_openai": [
+        "002-01",
+        "002-02",
+        "002-03",
+        "004-02",
+        "006-01",
+        "006-02",
+        "010-01",
+        "010-02",
+        "010-03",
+        "e-005",
+        "e-019",
+        "e-024"
+      ]
+    },
+    {
+      "id": "386-02",
+      "title": "Finiteness of Tate-Shafarevich groups for abelian varieties over number fields",
+      "lean_status": "formalized_sha_fin_and_sha_av",
+      "mit_checks": "16/16 pass (ShaFiniteness + ShaAV)",
+      "related_existing_openai": [
+        "001-01",
+        "002-01",
+        "030-01"
+      ]
+    },
+    {
+      "id": "386-03",
+      "title": "The Riemann Hypothesis for elliptic curves over Q and symmetric powers",
+      "pages": 988,
+      "lean_status": "m_eq_1_extracted_only_m_ge_2_unformalized",
+      "mit_checks": "8/8 pass on extracted EllipticRH (m=1); m>=2 outside Lean",
+      "related_existing_openai": [
+        "003-01",
+        "003-02",
+        "006-01",
+        "006-02"
+      ]
+    },
+    {
+      "id": "386-04",
+      "title": "The Tate conjecture for divisors on surfaces over finite fields and full BSD over global function fields",
+      "pages": 79,
+      "lean_status": "formalized_existential_interfaces",
+      "mit_checks": "16/16 pass (FunctionFieldBSD + TateDivisorsSurface)",
+      "related_existing_openai": [
+        "001-01",
+        "014-06",
+        "014-07",
+        "014-08"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,484 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[a4paper,margin=20mm]{geometry}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{fancyhdr}
+\usepackage{microtype}
+\usepackage{hyperref}
+
+\definecolor{primary}{RGB}{24,74,124}
+\definecolor{accent}{RGB}{140,45,35}
+\definecolor{codebg}{RGB}{247,248,250}
+\definecolor{rulegray}{RGB}{210,215,222}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=primary,
+  citecolor=primary,
+  urlcolor=primary,
+  pdftitle={Enter x openai-bsd: Zero-Trust Cryptographic Verification, Unconditional Arithmetic Bounds, and enter.grok.me Expansion Plan},
+  pdfauthor={Enter Calculus Companion Audit Architecture}
+}
+
+\setlength{\parskip}{6pt plus 2pt minus 1pt}
+\setlength{\parindent}{0pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{gray}Enter $\times$ \texttt{openai-bsd} Integration \& Cryptographic Verification Plan}
+\fancyhead[R]{\footnotesize\color{gray}\texttt{BAR\_INCREMENT = 0}}
+\fancyfoot[C]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  backgroundcolor=\color{codebg},
+  frame=single,
+  rulecolor=\color{rulegray},
+  breaklines=true,
+  columns=fullflexible,
+  keepspaces=true,
+  aboveskip=6pt,
+  belowskip=6pt
+}
+
+\newtheorem{definition}{Definition}[section]
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{remark}{Remark}[section]
+
+\newcommand{\Sha}{\mathrm{Sha}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\RePart}{\operatorname{Re}}
+\newcommand{\Br}{\operatorname{Br}}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\Sel}{\operatorname{Sel}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\code}[1]{{\footnotesize\nolinkurl{#1}}}
+\sloppy
+
+\newcommand{\takeaway}[2]{%
+  \vspace{6pt}\noindent\colorbox{primary!8}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \vspace{3pt}\textbf{\color{primary}#1:}\hspace{0.5em}#2\vspace{3pt}%
+    }%
+  }\vspace{6pt}%
+}
+
+\newcommand{\lockbox}[1]{%
+  \vspace{6pt}\noindent\colorbox{accent!8}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \vspace{3pt}\textbf{\color{accent}Standing Epistemic Lock (\texttt{BAR\_INCREMENT = 0}):}\hspace{0.5em}#1\vspace{3pt}%
+    }%
+  }\vspace{6pt}%
+}
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries\color{primary}
+    Integrating \texttt{openai-bsd} into \texttt{enter.grok.me}:\\[4pt]
+    Zero-Trust Cryptographic \& ZK Formal Verification,\\
+    Unconditional Computational Number Theory Bounds,\\
+    and Full Registry Expansion Plan
+  }\\[10pt]
+  {\normalsize Documentary Cross-Walk, Formal-Hygiene Architecture, and Cryptographic Boundary Audit}\\[4pt]
+  {\small\color{gray}
+    Pinned Sources: \texttt{openai/math} @ \texttt{25d68c071b48} (Family 386, Lean \texttt{v4.34.1}, Mathlib \texttt{d13f23b7}) $\cdot$
+    MIT Verification (\texttt{2026-12-20 22:42 UTC}, 48/48 checks) $\cdot$
+    \texttt{enter.grok.me} Live Audit (718--719 \texttt{/browse} sheets, 752 \texttt{/openai} manuscripts)
+  }
+\end{center}
+
+\lockbox{All external \texttt{openai/math} results and MIT verification exports remain strictly quarantined as documentary records. No external theorem is imported as a premise of Ngo Cheung's conical or quantum-gravity Enter sheets. Standing ledger locks remain unchanged: \texttt{wired=false}, \texttt{declaredPath=null}, \texttt{Host C} not created, \texttt{O.1/H3/A1--A3} \texttt{NOT\_CLOSED}, \texttt{XV-B} not opened, \texttt{XVI-N} not discharged, \texttt{No external clock} \texttt{OPEN}, \texttt{time-machine bar} \texttt{0 of 3}, and \texttt{Cortical register} \texttt{0 of 3}. A kernel check certifies Lean validity against a stated challenge type; it is neither mathematical peer review nor a Clay Millennium Prize award.}
+
+\begin{abstract}
+We present a self-contained technical blueprint synthesizing Andrew Sutherland's MIT verification harness for OpenAI's Family 386 Lean exports (\href{https://math.mit.edu/~drew/openai-bsd/}{\texttt{math.mit.edu/\string~drew/openai-bsd/}}) with the live manuscript and formal-governance registry of \href{https://enter.grok.me/browse}{\texttt{enter.grok.me}}. First, we audit the six kernel-checked Family 386 challenges (19,775 modules, 2,266,284 code lines, 48/48 passing checks) and delimit their exact scope exclusions (Strong BSD over $\Q$, symmetric-power RH for $m \ge 2$, $\zeta$-RH, Dirichlet GRH, and Dedekind ERH). Second, we develop \textbf{Pillar I}: an industrial-scale, seven-layer zero-trust formal-verification architecture for cryptographic libraries (\texttt{secp256k1}, \texttt{Curve25519}, \texttt{BLS12-381}, \texttt{ML-KEM}) and ZK-SNARK/STARK constraint systems, fusing Sutherland's build-script quarantine, stateless \texttt{lean4export} artifacts, differential four-kernel consensus, three-tier statement-fidelity taxonomy, and mutation testing with Enter's \texttt{Math08-A} three-axis DAG trust lattice, \texttt{Oai277-C} adversarial-memory martingale bound, \texttt{Oai279-A}/\texttt{Oai283-A} finite circuit certificates, and \texttt{Enter-Core-Formal-Bridge-0} ADR-004 runtime attestation. Third, we develop \textbf{Pillar II}: a rigorous boundary separating cryptographic non-threats (zero leverage against SHA-256, AES, ECDLP, RSA, or lattices) from genuine theoretical gains in unconditional computational number theory (\texttt{EllipticRH} explicit-formula bounds, provable $p$-descent termination, unconditional Tunnell's criterion, and positive-characteristic divisor/isogeny auditing via \texttt{FunctionFieldBSD} and \texttt{TateDivisorsSurface}). Finally, we specify a four-workstream rollout upgrading 13 existing \texttt{/browse} sheets, expanding \texttt{/openai} from 752 to 756 manuscripts, and authoring 5 new companion sheets.
+\end{abstract}
+
+\tableofcontents
+\vspace{6pt}
+
+%======================================================================
+\section{Formal Audit of \texttt{openai-bsd} (\texttt{25d68c071b48}) and Live \texttt{enter.grok.me} Baseline}
+%======================================================================
+
+Andrew Sutherland's MIT verification page (\url{https://math.mit.edu/~drew/openai-bsd/}, updated 2026-12-20 22:42 UTC) \cite{SutherlandBSD2026} audits five comparator challenges from \texttt{openai/math} commit \code{25d68c071b4859f800ddbe07a3d51f37830104d2} (Scope Document 386, Lean \texttt{v4.34.1}, Mathlib \texttt{d13f23b7}) plus a sixth challenge (\code{EllipticRH.lean}) extracted directly from the BSD proof export. All \textbf{48 of 48 checks pass} (8 independent checks per challenge: \texttt{challenge export}, \texttt{lake comparator}, \texttt{con-leche --compare}, \texttt{con-ron --compare}, and four independent kernels---\texttt{leanchecker-paranoid}, \texttt{nanoda}, \texttt{con-leche}, \texttt{con-ron}) using exclusively the three standard Lean axioms: \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound} \cite{SutherlandBSD2026,McCarthyBSD2026}.
+
+\begin{table}[!htbp]
+\centering
+\caption{Complete Audit of the Six Kernel-Checked Challenges in \texttt{openai-bsd} (\texttt{25d68c071b48}) \cite{SutherlandBSD2026,DelegateBSD2026}.}
+\label{tab:bsd-challenges}
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.7cm} >{\hsize=1.15\hsize}Y c >{\hsize=0.85\hsize}Y@{}}
+\toprule
+\textbf{Challenge} & \textbf{Formalized Theorem} & \textbf{Modules / LOC / zst} & \textbf{Statement-Fidelity Tier} \\
+\midrule
+\texttt{BSD.lean} & Weak BSD over $\Q$: meromorphic continuation of $L(E,s)$ with $\ord_{s=1} L(E,s) = \rank_\Z E(\Q)$ (\code{WeierstrassCurve.Affine.Rat.weakBSD}) & 14,694 / 1.62M / 1,152 MB & \textbf{Tier 1 (Gold)}: unfolds by \texttt{rfl} directly to Mathlib; matches \code{FormalConjectures} (\texttt{6d4b1f31}) verbatim for \texttt{WeakBSD}. \\
+\addlinespace[3pt]
+\code{EllipticRH.lean} (MIT-extracted) & Elliptic RH over $\Q$: every zero of completed $\Lambda(E,s)$ has $\RePart(s)=1$, plus \texttt{RankBound} and \texttt{Radial} (\code{EllipticRank.arithmetic}) & Shared w/ \texttt{BSD} & \textbf{Tier 1--2}: Mathlib-only statement (\code{RankCircuits/Arithmetic.lean}); \code{CompletionExistence} uses internal modularity modules. \\
+\addlinespace[3pt]
+\code{ShaFiniteness.lean} & Finiteness of $\Sha(E/\Q)$ for every elliptic curve over $\Q$ (\code{finite_tateShafarevich}) & 4,946 / 485k / 481 MB & \textbf{Tier 1 (Gold)}: reuses Mathlib/FormalConjectures \code{tateShafarevich}. \\
+\addlinespace[3pt]
+\texttt{ShaAV.lean} & Finiteness of $\Sha(A/K)$ for every abelian variety over a number field (\code{SAV.AbVar.finite_tateShafarevich}) & 5,493 / 531k / 516 MB & \textbf{Tier 2 (Amber)}: relies on OpenAI's custom \texttt{SAV.AbVar} proper group-scheme wrapper; requires human definition audit. \\
+\addlinespace[3pt]
+\code{FunctionFieldBSD.lean} & Full BSD formula and finiteness of $\Sha$ for abelian varieties over global function fields & 3,585 / 558k / 374 MB & \textbf{Tier 3 (Red)}: 753-line file with existential structures ($\exists P : \text{Picard}, \dots$); requires line-by-line human audit. \\
+\addlinespace[3pt]
+\code{TateDivisorsSurface.lean} & Tate conjecture for divisors on smooth projective schemes of dim $\le 2$ over $\F_q$ ($\Q_\ell$ and $\Z_\ell$ coefficients) & Shared / 308 MB & \textbf{Tier 3 (Red)}: 351-line existential interface ($\exists P : \text{Picard}, \forall \ell, \exists T : \text{Kummer}\ P\ \ell, \dots$); requires human audit. \\
+\midrule
+\textbf{Union (6 challenges)} & \textbf{All 48/48 checks exit 0} (334,478 decls; 272,048 in proof terms) & \textbf{19,775 / 2.27M} & \textbf{Mixed Tiers 1--3}; Clay Millennium status remains open. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Explicit Scope Exclusions.}
+Any downstream citation in \texttt{enter.grok.me} must enforce four hard boundaries \cite{SutherlandBSD2026,DelegateBSD2026}:
+\begin{enumerate}
+  \setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \textbf{Strong BSD over $\Q$ is excluded}: OpenAI's \texttt{BSD.lean} strips \texttt{StrongBSD} and \texttt{bsdQuotient} from DeepMind's \code{FormalConjectures/Millennium/BSD.lean} (\texttt{6d4b1f31}). Leading-coefficient formulas over $\Q$ remain open in general (earlier Family \texttt{002} covered only Selmer corank $\le 1$).
+  \item \textbf{Symmetric-power RH ($m \ge 2$) is unformalized}: Paper 3 (988 pages) is absent from \texttt{lean/formalization.yaml} and has no Comparator challenge.
+  \item \textbf{Separate RH tracks stay separate}: $\zeta$-RH and Dirichlet GRH (20 Nov 2026) and Dedekind ERH (Family 384, verified 12 Dec 2026 at \texttt{0a7d702b}) are independent runs outside \texttt{openai-bsd}.
+  \item \textbf{Live \texttt{enter.grok.me} gap}: Direct registry inspection confirms \texttt{/browse} hosts 718--719 manuscripts (with zero \texttt{BSD} or \texttt{Elliptic} sheets) and \texttt{/openai} hosts 752 manuscripts (stopping prior to Family 386, which lifts \texttt{openai/math} from 752 to 756).
+\end{enumerate}
+
+%======================================================================
+\section{Pillar I: Zero-Trust Formal Verification for Cryptography \& ZK Systems}
+%======================================================================
+
+\takeaway{Core Transfer Insight}{The highest-leverage cryptographic impact of \texttt{openai-bsd} is not cryptanalysis---it is Sutherland's adversarial, zero-trust verification harness capable of checking 2.26M lines of untrusted AI-generated proof code without executing prover build scripts. This architecture maps directly onto formal verification of elliptic-curve libraries (\texttt{secp256k1}, \texttt{Curve25519}, \texttt{BLS12-381}), post-quantum schemes (\texttt{ML-KEM}), and ZK-SNARK/STARK constraint systems.}
+
+\subsection{The Seven-Layer Zero-Trust Pipeline Extracted from \texttt{openai-bsd}}
+
+\begin{enumerate}
+  \setlength{\itemsep}{4pt}\setlength{\parskip}{0pt}
+  \item \textbf{Build-Script Quarantine (Supply-Chain \& Macro Defense).}
+  Sutherland's \code{challenge/lakefile.toml} explicitly refuses to execute OpenAI's \texttt{lakefile.lean} because Lean build scripts execute arbitrary code during configuration \cite{SutherlandBSD2026}. Instead, the verifier compiles its challenge against a minimal 12-line declarative manifest pinning only Mathlib (\texttt{d13f23b7}) with \texttt{autoImplicit = false}. In cryptographic and ZK toolchains (Rust proc-macros, Circom templates, Halo2/Plonky3 gadgets), isolating declarative specification builds from untrusted prover code eliminates build-time constraint tampering.
+
+  \item \textbf{Air-Gapped, Blast-Radius-Isolated Check Machines.}
+  Each challenge builds from scratch with \texttt{LAKE\_NO\_CACHE=1} (zero trust in upstream \texttt{.olean} caches), external networking severed, passwordless \texttt{sudo} stripped, and cloud IAM constrained by \texttt{record/scripts/operator-policy.json} (explicitly denying EC2 mutations outside tag \texttt{project = openai-bsd-iso} in \texttt{us-east-1}) \cite{SutherlandBSD2026}. For protocol upgrades and ZK verifiers, this turns formal verification into a deterministic, tamper-evident CI gate.
+
+  \item \textbf{Stateless, Non-Executable Proof-Carrying Artifacts (\texttt{lean4export} + \texttt{SHA256SUMS}).}
+  Using \texttt{lean4export} (format 3.1.0), the prover exports the complete transitive dependency closure---including Lean core definitions and native \texttt{Nat}/\texttt{String} literal constants---into self-contained \texttt{.ndjson.zst} files bound to cryptographic digests (\texttt{SHA256SUMS}) \cite{SutherlandBSD2026}. Auditors verify the export offline without ever loading untrusted binaries or executing prover tactics.
+
+  \item \textbf{Strict Statement-Identity and Axiom Binding (\texttt{lake comparator} + \texttt{--compare}).}
+  Running \texttt{lake comparator} (Lean \texttt{v4.36.0}) alongside \texttt{con-leche --compare} and \texttt{con-ron --compare} (Lean \texttt{v4.37.0-rc2}) guarantees that (i) every constant in the challenge specification is definitionally identical in the solution export, (ii) each challenge theorem matches bit-for-bit, and (iii) no unpermitted axioms, \texttt{sorry}, or \texttt{native\_decide} escape hatches appear \cite{SutherlandBSD2026,LakeComparator2026}. In ZK engineering, the verifier team owns \texttt{Challenge.lean} (canonical AIR/R1CS soundness spec), while untrusted AI/contractor provers submit \texttt{Solution} exports; release gates unlock strictly on exit code 0.
+
+  \item \textbf{Differential Four-Kernel Consensus (Multi-Client Soundness).}
+  Sutherland rechecks every exported declaration across four independent kernels (\texttt{leanchecker-paranoid}, \texttt{nanoda}, \texttt{con-leche}, \texttt{con-ron}) with \texttt{unpermitted\_axiom\_hard\_error: true} \cite{SutherlandBSD2026,DelegateBSD2026}. Real-world kernel divergences prove why single-kernel trust is insufficient for cryptography: in \texttt{leanprover/con-ron\#1}, \texttt{con-leche} and \texttt{con-ron} rejected an \texttt{Acc.rec} edge case accepted by default Lean, \texttt{lean4lean}, and \texttt{nanoda} \cite{ConRonIssue1}; in OpenAI's ERH run, OpenAI's config set \texttt{"enable\_nanoda": false}, yet Sutherland forced \texttt{nanoda} to verify it \cite{ERHReplay2026}; and \texttt{v4.36}'s \texttt{lean4lean} failed closed on \texttt{v4.34} exports \cite{SutherlandBSD2026}. In high-value cryptographic systems, multi-kernel consensus is the formal-methods analogue of multi-client blockchain consensus.
+
+  \item \textbf{Three-Tier Statement-Fidelity Auditing (The Underconstrained-Circuit Analogue).}
+  Sutherland's warning---\emph{``A kernel checks that the export is a valid Lean environment; it does not say what the theorems state''} \cite{SutherlandBSD2026}---and Enter's \texttt{FP-Fidelity-Comparator-0} (operationalizing DeepMind's \emph{``Expect Mistakes''} warning) diagnose the exact root cause of most deployed ZK exploits: formally valid proofs of subtly weakened or underconstrained specifications. Table~\ref{tab:bsd-challenges} establishes a reusable three-tier classification: \textbf{Tier 1} (\texttt{rfl}-equal to canonical Mathlib/NIST/IETF specs), \textbf{Tier 2} (custom wrappers like \texttt{SAV.AbVar}), and \textbf{Tier 3} (existential interfaces like \texttt{FunctionFieldBSD}).
+
+  \item \textbf{Mutation-Tested Audit Harnesses (\code{mutation_check.py} + \texttt{T1}--\texttt{T4}).}
+  In \code{explorer/tests/mutation_results.txt}, Sutherland injects synthetic faults (\texttt{drop-edge}, \texttt{add-edge}) into \texttt{TateDivisorsSurface} and verifies that tests \texttt{T1}--\texttt{T4} exit 1, catching $+1$ missing edge and up to $+1989$ downstream dependency-cone discrepancies \cite{SutherlandBSD2026}. Applying identical mutation testing to ZK constraint systems (deliberately dropping a range check, weakening an axiom, or perturbing a field modulus) confirms that the verification harness fails closed.
+\end{enumerate}
+
+\subsection{Formal Convergence with \texttt{enter.grok.me} Governance Sheets}
+
+We formalize how \texttt{openai-bsd}'s verification pipeline strengthens Enter's existing \texttt{Math08-A} lattice and \texttt{Oai277-C}/\texttt{Oai279-A}/\texttt{Oai283-A} operational sheets.
+
+\begin{definition}[Three-Axis Cryptographic Verification Vector (\texttt{Math08-A} $\times$ \texttt{openai-bsd})]
+\label{def:kfi}
+For any formalized cryptographic or arithmetic artifact $v$ in a finite acyclic dependency graph $G = (V, E)$, define its local verification vector
+\[
+  \tau_{\mathrm{loc}}(v) = (K(v),\, F(v),\, I(v)) \in \{0,1,2,3\}^3,
+\]
+where:
+\begin{itemize}
+  \setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+  \item $K(v)$ is \textbf{Kernel Consensus} ($0$: uncompiled rubric; $1$: single kernel; $2$: comparator + single kernel; $3$: $\ge 4$ independent kernels + dual \texttt{--compare} exit 0 with standard axioms only);
+  \item $F(v)$ is \textbf{Statement Fidelity} ($0$: unaudited prose; $1$: Tier-3 existential interface; $2$: Tier-2 custom wrapper; $3$: Tier-1 \texttt{rfl}-identity to canonical Mathlib/NIST/IETF specification);
+  \item $I(v)$ is \textbf{Build \& Audit Isolation} ($0$: untrusted prover build; $1$: cached replay; $2$: \texttt{LAKE\_NO\_CACHE=1} isolated build; $3$: air-gapped build + \texttt{lakefile.toml} quarantine + \texttt{SHA256SUMS} + mutation-tested auditor).
+\end{itemize}
+Following \texttt{Math08-A} (\texttt{v2}), the \textbf{effective verification tier} $\tau_{\mathrm{eff}}(v)$ is the componentwise minimum over the ancestor closure $\mathrm{Anc}(v) = \{u \in V : u \preceq_G v\}$:
+\[
+  \tau_{\mathrm{eff}}(v) = \biggl(\min_{u \in \mathrm{Anc}(v)} K(u),\; \min_{u \in \mathrm{Anc}(v)} F(u),\; \min_{u \in \mathrm{Anc}(v)} I(u)\biggr).
+\]
+\end{definition}
+
+\begin{proposition}[Monotonicity and Soundness-Weakening Ceiling]
+\label{prop:monotone}
+In any composite cryptographic or ZK protocol DAG $G$, upgrading kernel consensus $K(v)$ to $3$ cannot raise the effective fidelity coordinate $F_{\mathrm{eff}}(v)$ above the weakest ancestor specification $\min_{u \in \mathrm{Anc}(v)} F(u)$. In particular, a ZK verifier ($F=3, K=3$) composed with an unverified Tier-3 custom hash-circuit wrapper ($F=1$) retains $\tau_{\mathrm{eff}} = (K_{\mathrm{eff}}, 1, I_{\mathrm{eff}})$.
+\end{proposition}
+\begin{proof}
+Immediate from the componentwise minimum in Definition~\ref{def:kfi}: coordinates do not trade off across axes, so no total order collapses a specification deficit into a kernel-check surplus.
+\end{proof}
+
+\begin{table}[!htbp]
+\centering
+\caption{Direct Synthesis Between Live \texttt{enter.grok.me} Sheets and \texttt{openai-bsd} Verification Machinery.}
+\label{tab:enter-convergence}
+\small
+\begin{tabularx}{\linewidth}{@{}l Y Y@{}}
+\toprule
+\textbf{Live Enter Sheet} & \textbf{Registered Enter Mechanism} & \textbf{Cryptographic / ZK Amplification via \texttt{openai-bsd}} \\
+\midrule
+\texttt{Math08-A} (\texttt{v2}) & Three-axis verification lattice; effective tier equals componentwise minimum over ancestors & Instantiates Definition~\ref{def:kfi} $(K,F,I)$ for multi-component crypto/ZK stacks, blocking "verified" badge inflation over weak wrappers. \\
+\addlinespace[3pt]
+\texttt{Oai277-C} (\texttt{v2}) & Deterministic challenge schedules are spoofable by unmodeled internal memory; independent per-round verifier randomness restores the single-round martingale ceiling & Formally mirrors Fiat--Shamir soundness and interactive/randomized ZK audit sampling; motivates verifier-owned \texttt{Challenge.lean} + randomized fault-injection (\code{mutation_check.py}). \\
+\addlinespace[3pt]
+\texttt{Oai279-A} \& \texttt{Oai283-A} & 175-gate reversible factoring circuit (\code{NOT/CNOT/Toffoli}, 3 clean scratch qubits) and coherent Boolean-oracle error-budget / clean-subspace composition lemmas & Supplies finite gate-level and quantum-oracle specifications ready to be lowered into \texttt{Challenge.lean} files and checked via \texttt{lean4export} + 4-kernel comparator. \\
+\addlinespace[3pt]
+\texttt{Enter-Formal-Hygiene-A} (\texttt{v5}) \& \texttt{Enter-Core-Formal-Bridge-0} & Unifies Lean \code{formalization.yaml} \texttt{status.axioms} certificates with runtime Python claim registries (\code{enter_core/claims/register.yaml}, ADR-004) & Extends ADR-004 into a runtime cryptographic attestation gate requiring \texttt{SHA256SUMS} + 4-kernel exit-0 receipts before linking a verified primitive. \\
+\addlinespace[3pt]
+\texttt{X-Kernel-Lean-0} \& \texttt{I-Lean-A} (\texttt{v3}) & Finite witness checks (\texttt{CutCopy}, \texttt{X-Chain-A}, \texttt{X-Slope-A}, occupancy invariant) currently marked \texttt{UNCOMPILED} / \texttt{OPEN} & Provides the minimal \texttt{lakefile.toml} + \texttt{lean4export} + \texttt{con-leche --compare} blueprint to graduate Enter's finite Lean companions to replayable kernel-checked exports. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+%======================================================================
+\section{Pillar II: Cryptographic Boundary and Unconditional Computational Number Theory}
+%======================================================================
+
+\subsection{Why \texttt{openai-bsd} Does NOT Crack SHA-256, ECC, RSA, or Lattices}
+
+\takeaway{Cryptanalytic Verdict}{\texttt{openai-bsd} provides \textbf{zero} algorithmic leverage for cracking SHA-256, breaking Bitcoin/ECC (ECDLP), factoring RSA moduli, or attacking post-quantum lattices. Two lexical collisions explain common public confusion: on \texttt{math.mit.edu/\string~drew/openai-bsd/}, \texttt{sha256} appears strictly as a file-integrity checksum (\texttt{SHA256SUMS}) for Lean exports, and \texttt{Sha} (\texttt{ShaFiniteness}, \texttt{ShaAV}) denotes the Tate--Shafarevich group $\Sha$, unrelated to NIST's SHA-256 hash standard.}
+
+\begin{table}[!htbp]
+\centering
+\caption{Cryptographic Threat Boundary for \texttt{openai-bsd} (\texttt{25d68c071b48}).}
+\label{tab:crypto-boundary}
+\small
+\begin{tabularx}{\linewidth}{@{}l c Y@{}}
+\toprule
+\textbf{Cryptographic Primitive} & \textbf{Broken?} & \textbf{Technical Separation Reason} \\
+\midrule
+SHA-256, SHA-3, AES (Symmetric ARX / S-box) & \textbf{No} & 64-round bitwise Boolean ($\operatorname{Ch}$, $\operatorname{Maj}$), mod-$2^{32}$ addition, and rotation diffusion; zero algebraic reduction to elliptic curves over $\Q$ or $L$-functions. Preimage ($2^{256}$ classical / $2^{128}$ Grover) and collision ($2^{128}$ classical) bounds are completely unaffected. \\
+\addlinespace[3pt]
+ECC / ECDSA / Ed25519 / \texttt{secp256k1} (ECDLP over $\F_p$) & \textbf{No} & ECDLP operates over finite fields $\F_p$; Weak BSD governs global rank over $\Q$. Xedni-calculus lifting from $E(\F_p)$ to $E(\Q)$ still fails because low-height rational lifts are exponentially sparse, and Weak BSD produces neither explicit Mordell--Weil generators nor a sub-Pollard-rho ($O(\sqrt{p})$) ECDLP solver. \\
+\addlinespace[3pt]
+Pairing-Based (\texttt{BLS12-381}) \& Isogeny (\texttt{SQIsign}) & \textbf{No direct break} & \texttt{FunctionFieldBSD} and \texttt{TateDivisorsSurface} govern algebraic cycles and $L$-functions over $\F_q(C)$ and surfaces over $\F_q$; neither yields a polynomial or sub-exponential attack on bilinear Diffie--Hellman or supersingular isogeny path-finding. \\
+\addlinespace[3pt]
+RSA \& Post-Quantum Lattices (\texttt{ML-KEM}, \texttt{ML-DSA}) & \textbf{No} & Integer factorization (ECM remains $L_p[1/2,\sqrt{2}]$) and Euclidean lattice problems (LWE/SIS) admit no reduction from Weak BSD, $\Sha$ finiteness, or \texttt{EllipticRH}. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Genuine Theoretical Gains in Computational Number Theory}
+
+Subject to independent human definition auditing (especially for Tier-2/Tier-3 interfaces) and peer review, the six verified theorems tighten specific unconditional bounds in algorithmic arithmetic geometry:
+
+\begin{enumerate}
+  \setlength{\itemsep}{4pt}\setlength{\parskip}{0pt}
+  \item \textbf{\texttt{EllipticRH} (\texttt{HW.EllipticRH} + \texttt{HW.Radial}) --- Unconditional Frobenius-Trace Bounds, Not Effective Sato--Tate.}
+  In \code{OAI.NumberTheory.RankCircuits.Arithmetic}, \code{EllipticRank.arithmetic} establishes for every elliptic curve $E/\Q$ that every zero of $\Lambda(E,s) = N^{s/2}(2\pi)^{-s}\Gamma(s)L(E,s)$ lies on $\RePart(s) = 1$, together with the right-half-plane radial bound $L(E,s) \neq 0$ for $\RePart(s) > 1$ and
+  \[
+    \forall r \le \rank_\Z E(\Q),\;\forall c < r,\;\exists \delta > 0:\quad 0 < x < \delta \implies x\,\RePart\!\left(\frac{L'(1+x)}{L(1+x)}\right) > c.
+  \]
+  Consequently, explicit-formula prime sums of Frobenius traces $a_p(E) = p + 1 - |E(\F_p)|$ (including Mestre--Nagao rank-screening sums and analytic rank estimators) acquire unconditional $O(\sqrt{X}\log(N_E X))$ error control---sharpening worst-case curve-family screening and quadratic-twist analysis (linking to \texttt{/openai} \texttt{006-01}, \texttt{006-02}, \texttt{e-021}).
+
+  \emph{Crucial Exclusion}: Because \texttt{EllipticRH} covers only $m=1$ ($L(E,s) = L(\Sym^1 E, s)$) while symmetric-power RH ($m \ge 2$, Paper 3) is unformalized \cite{SutherlandBSD2026,DelegateBSD2026}, \textbf{effective Sato--Tate discrepancy bounds} remain unformalized. Likewise, algorithms requiring Dirichlet GRH (deterministic Miller--Rabin, Bach's least quadratic non-residue bound, CM class-group computation) remain governed by the separate Family 384 / Nov 20 tracks, not \texttt{openai-bsd}.
+
+  \item \textbf{\texttt{WeakBSD} + \texttt{ShaFiniteness} --- Provable Termination of Rank \& Descent Algorithms.}
+  Combining $|\Sha(E/\Q)| < \infty$ with $\rank_\Z E(\Q) = \ord_{s=1} L(E,s)$ guarantees that the classical two-sided rank algorithm---bounding $\rank_\Z E(\Q)$ from above via $p^k$-Selmer groups $\Sel^{(p^k)}(E/\Q)$ and from below via rational point search / analytic rank---\textbf{provably terminates in finite time} for every $E/\Q$ (since finiteness kills the $p$-divisible part of $\Sha$). It also makes \textbf{Tunnell's congruent-number criterion} unconditional \cite{HTXBSD2026}. Because generator canonical heights can grow exponentially in the conductor $N_E$, termination is non-polynomial and creates no ECDLP vulnerability.
+
+  \item \textbf{\texttt{FunctionFieldBSD} + \texttt{TateDivisorsSurface} --- Positive-Characteristic Parameter Auditing.}
+  Over $\F_q$, the $\Q_\ell$ and \textbf{integral $\Z_\ell$} Tate conjecture for divisors on smooth projective surfaces directly controls N\'eron--Severi ranks, Brauer groups ($\Br(X) \leftrightarrow \Sha$), and algebraic correspondences on products $C_1 \times C_2$ (which correspond to homomorphisms $\Jac(C_1) \to \Jac(C_2)$, i.e., \textbf{isogenies}). This strengthens theoretical guarantees for \textbf{trapdoor-free parameter selection} in genus-2, pairing-based, and isogeny-based cryptography (auditing against hidden extra divisors/isogenies that enable GHS Weil-descent attacks).
+
+  \item \textbf{Reusable Verified Arithmetic-Geometry Libraries in Lean 4.}
+  Independent of top-level conjectures, \texttt{WeakBSD}'s 14,694-module import closure---\texttt{NumberTheory.BSD} (6,387), \texttt{RankCircuits} (4,691), \texttt{EllipticRank} (2,125), \texttt{HeckeWeil} (840), \texttt{Transcendence} (482, including \code{Modularity.GalEC.EulerProof}), \texttt{ShaFiniteness} (105), and \code{ExtendedRiemannHypothesis} (59) \cite{McCarthyBSD2026}---provides a large Mathlib-compatible corpus of $p$-adic completions, minimal Weierstrass models, and Frobenius-trace lemmas reusable by formal cryptographic libraries.
+\end{enumerate}
+
+\begin{table}[!htbp]
+\centering
+\caption{Unconditional vs.\ Conditional Arithmetic Dependency Matrix for \texttt{enter.grok.me}.}
+\label{tab:arith-matrix}
+\small
+\begin{tabularx}{\linewidth}{@{}l c c Y@{}}
+\toprule
+\textbf{Arithmetic Statement} & \textbf{In \texttt{openai-bsd}?} & \textbf{Fidelity Tier} & \textbf{Mapped \texttt{enter.grok.me} Sheet(s)} \\
+\midrule
+Weak BSD over $\Q$ & Yes (48/48) & Tier 1 & \texttt{Oai386-BSD-Audit-A} (new), \texttt{FP-Meta-Ledger-0} \\
+$\Sha(E/\Q)$ finiteness & Yes (48/48) & Tier 1 & \code{Oai014-015-023-203-AutoDVR-Lean-A}, \texttt{Oai386-Sha-Tate-Audit-A} \\
+$\Sha(A/K)$ finiteness & Yes (48/48) & Tier 2 & \code{Oai014-015-023-203-AutoDVR-Lean-A}, \texttt{Oai386-Sha-Tate-Audit-A} \\
+Elliptic RH ($m=1$) & Yes (extracted) & Tier 1--2 & \texttt{Oai384-A}, \texttt{Enter-GRH-Lean-Interface-A}, \code{Oai386-EllipticRH-Interface-A} \\
+Function-field full BSD \& Surface Tate & Yes (48/48) & Tier 3 & \texttt{Oai386-Sha-Tate-Audit-A}, \texttt{Oai386-Crypto-Boundary-A} \\
+Symmetric-power RH ($m \ge 2$) & \textbf{No} (paper only) & Tier 0 & \texttt{Oai384-A}, \texttt{Enter-GRH-Lean-Interface-A} (explicit exclusion) \\
+Strong BSD leading coeff.\ over $\Q$ & \textbf{No} (open) & Tier 0 & \texttt{Oai386-BSD-Audit-A}; link \texttt{/openai} \texttt{002-01..03} (corank $\le 1$) \\
+$\zeta$-RH / Dirichlet GRH / Dedekind ERH & \textbf{No} (separate runs) & Separate & \texttt{Oai384-A}, \texttt{Oai003-GRH-Audit-A}, \texttt{Oai029-Artin-Audit-A} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+%======================================================================
+\section{Complete \texttt{enter.grok.me} Upgrade, Expansion, and Execution Plan}
+%======================================================================
+
+\subsection{Workstream A: In-Place Upgrades to 13 Existing Live \texttt{/browse} Sheets}
+
+\begin{table}[!htbp]
+\centering
+\caption{Workstream A: Exact Upgrades to Live \texttt{enter.grok.me/browse} Sheets (All Retaining \texttt{BAR\_INCREMENT = 0}).}
+\label{tab:workstream-a}
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.9cm} c Y@{}}
+\toprule
+\textbf{Live Sheet ID} & \textbf{Rev.} & \textbf{Concrete Upgrade from \texttt{openai-bsd}} \\
+\midrule
+\texttt{Oai384-A} & \texttt{v2} $\to$ \texttt{v3} & Add Track 5 (Family 386) separating kernel-checked \texttt{EllipticRH} ($m=1$) from unformalized $m \ge 2$ symmetric-power RH, Dedekind ERH (\texttt{384}), and Dirichlet GRH (\texttt{003}/Nov 20). \\
+\code{Oai014-015-023-203-AutoDVR-Lean-A} & \texttt{v3.11} $\to$ \texttt{v3.12} & Extend ``DVR length is not Sha'' to contrast local DVR length against Tier-1 $\Sha(E/\Q)$, Tier-2 \texttt{SAV.AbVar} $\Sha(A/K)$, and Tier-3 function-field Brauer/$\Sha$. \\
+\texttt{Oai003-GRH-Audit-A} & \texttt{v3.11} $\to$ \texttt{v3.12} & Contrast unverified half-plane claims ($\RePart s > 7/8, 11/12$) against kernel-checked \texttt{HW.EllipticRH} / \texttt{HW.Radial}; preserve vacuum-energy separation. \\
+\texttt{Oai029-Artin-Audit-A} & \texttt{v3.11} $\to$ \texttt{v3.12} & Cross-walk Artin log-gap audit against Hasse--Weil modularity / \texttt{EllipticRH}; keep GRH lock open. \\
+\texttt{Enter-GRH-Lean-Interface-A} & \texttt{v5} $\to$ \texttt{v6} & Register verbatim \texttt{RankCircuits.HW} predicates and Table~\ref{tab:arith-matrix} unconditional-vs-conditional dependency matrix; flag \code{CompletionExistence} modularity dependency. \\
+\texttt{Enter-Formal-Hygiene-A} & \texttt{v5} $\to$ \texttt{v6} & Codify the full 7-layer zero-trust pipeline (\texttt{lakefile.toml} quarantine, \texttt{LAKE\_NO\_CACHE=1}, \texttt{lean4export} + \texttt{SHA256SUMS}, 4-kernel consensus, mutation testing). \\
+\texttt{FP-Fidelity-Comparator-0} & \texttt{v3.11} $\to$ \texttt{v3.12} & Adopt the 3-tier Statement-Fidelity Taxonomy (Tier 1 \texttt{BSD.lean} \texttt{rfl} vs.\ Tier 2 \texttt{ShaAV} vs.\ Tier 3 \texttt{FunctionFieldBSD}). \\
+\code{Enter-VPVNP-Lean-Comparator-Refresh-A} & \texttt{v5} $\to$ \texttt{v6} & Align comparator wording rules with \texttt{lake comparator} + \texttt{con-leche}/\texttt{con-ron --compare} exit-0 acceptance clauses. \\
+\texttt{Math08-A} & \texttt{v2} $\to$ \texttt{v3} & Add worked $(K,F,I)$ calibration (Definition~\ref{def:kfi}) for all four Family 386 papers and componentwise-minimum DAG propagation. \\
+\texttt{FP-Meta-Ledger-0} & \texttt{v3.11} $\to$ \texttt{v3.12} & Record \code{FormalConjectures/Millennium/BSD.lean} (\texttt{6d4b1f31}) $\leftrightarrow$ \code{ComparatorChallenges/BSD.lean} (\texttt{25d68c071b48}) diff, itemizing stripped \texttt{StrongBSD} and \texttt{bsdQuotient}. \\
+\code{Enter-DeepMind-Corpus-Record-A} & \texttt{v5} $\to$ \texttt{v6} & Synchronize DeepMind \code{FormalConjectures} BSD record with OpenAI Family 386 comparator match. \\
+\texttt{X-Spec-A} \& \texttt{X-Auto-A} & \texttt{v2} $\to$ \texttt{v3} & Add non-transfer remark: verified \texttt{EllipticRH} and Hasse--Weil modularity remain classical arithmetic control data and do not reconstruct the \texttt{I-B} conical metric or discharge \texttt{RVW}/Rallis/GGP locks. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Workstream B: \texttt{/openai} Catalogue Ingestion and \texttt{OpenAI.tex} Refresh}
+
+\begin{enumerate}
+  \setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \textbf{Ingest Family 386 (\texttt{752} $\to$ \texttt{756} manuscripts)}: Add all four Family 386 papers to \code{enter.grok.me/openai}, tagged with commit \texttt{25d68c071b48} and Lean scope coverage (formalized vs.\ unformalized).
+  \item \textbf{Cross-link existing \texttt{/openai} arithmetic families}: Attach documentary (non-premise) cross-references to \texttt{001-01} (Milne rationality), \texttt{002-01..03} and \texttt{e-005}/\texttt{e-019}/\texttt{e-024} (exact BSD in Selmer corank $\le 1$ and Selmer converse), \texttt{004-02} and \texttt{006-01..02} (Goldfeld / 2-converse / quadratic twists), \texttt{010-01..03} (modularity at $p=2$), \texttt{014-06..08} (tame Hecke eigensheaves), and \texttt{030-01} (modularity over imaginary quadratic fields).
+  \item \textbf{Refresh \texttt{OpenAI.tex} (\texttt{v2})}: Update the frozen 6--7 Oct 2026 index (719 manuscripts / 372 families) to 756 manuscripts / 386 families with a dated verification-status column.
+\end{enumerate}
+
+\subsection{Workstream C: Five New Dedicated \texttt{/browse} Companion Sheets}
+
+\begin{enumerate}
+  \setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}
+  \item \textbf{\texttt{Oai386-BSD-Audit-A}}: Master audit of Family 386 (\texttt{25d68c071b48}) and Sutherland's 48/48 check matrix, locking the Weak-vs-Strong BSD boundary and Clay status (\texttt{BAR\_INCREMENT = 0}).
+  \item \textbf{\code{Oai386-EllipticRH-Interface-A}}: Typed interface and dependency-closure breakdown (14,694 modules) for \texttt{OAI.NumberTheory.RankCircuits.HW} and \code{EllipticRank.arithmetic}, isolating \code{CompletionExistence}.
+  \item \textbf{\texttt{Oai386-Sha-Tate-Audit-A}}: Separate fidelity audit of \code{ShaFiniteness.lean} (Tier 1), \texttt{ShaAV.lean} (Tier 2 \texttt{SAV.AbVar}), \code{FunctionFieldBSD.lean} (Tier 3), and \code{TateDivisorsSurface.lean} (Tier 3).
+  \item \textbf{\code{Enter-Lean-Export-Verifier-0}} (or \texttt{X-Kernel-Lean-0} \texttt{v2}): Reusable zero-trust export and comparator harness enabling Enter's finite certificates (\texttt{I-Lean-A}, \texttt{Oai279-A}, \texttt{Oai283-A}, \texttt{Oai277-C}) to graduate from \texttt{UNCOMPILED} rubrics to multi-kernel checked \texttt{.ndjson.zst} exports.
+  \item \textbf{\texttt{Oai386-Crypto-Boundary-A}}: Formal cryptographic separation sheet (companion to \texttt{Oai279-A}) documenting Table~\ref{tab:crypto-boundary}, the 7-layer ZK/ECC verification transfer, and positive-characteristic parameter-auditing bounds.
+\end{enumerate}
+
+\subsection{Workstream D: Reusable Zero-Trust Harness Templates and Rollout Gates}
+
+Listings~\ref{lst:lakefile} and \ref{lst:comparator} provide the minimal verifier-owned configuration pattern adapted directly from Sutherland's \code{challenge/lakefile.toml} and \texttt{challenge/EllipticRH.json} \cite{SutherlandBSD2026}, paired with an ADR-004 runtime attestation schema for \texttt{Enter-Core-Formal-Bridge-0}.
+
+\begin{lstlisting}[caption={Minimal Verifier-Owned \texttt{lakefile.toml} (Zero Prover Build-Script Execution).},label={lst:lakefile}]
+name = "enter_crypto_challenges"
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "d13f23b723b8a846827a245b89c10fc7d3f11612"
+
+[[lean_lib]]
+name = "ComparatorChallenges"
+globs = ["ComparatorChallenges.+"]
+\end{lstlisting}
+
+\begin{lstlisting}[caption={Comparator Specification \& Four-Kernel Replay Command Sequence.},label={lst:comparator}]
+# 1. Build challenge strictly from source without upstream cache or prover lakefile.lean
+LAKE_NO_CACHE=1 lake build ComparatorChallenges.TargetSpec
+lake env lean4export ComparatorChallenges.TargetSpec -- $(cat names-TargetSpec.txt) \
+  > TargetSpec-challenge.ndjson
+
+# 2. Verify SHA256SUMS on untrusted prover export and run dual statement comparators
+sha256sum -c SHA256SUMS
+lake comparator --config TargetSpec.json \
+  --challenge-from-export TargetSpec-challenge.ndjson \
+  --solution-from-export TargetSpec-solution.ndjson
+con-leche --compare TargetSpec-challenge.ndjson TargetSpec-solution.ndjson
+con-ron   --compare TargetSpec-challenge.ndjson TargetSpec-solution.ndjson
+
+# 3. Run independent kernel consensus (exit 0 required on all four)
+leanchecker-paranoid --from-export TargetSpec-solution.ndjson
+nanoda_bin nanoda.json   # with "unpermitted_axiom_hard_error": true
+con-leche TargetSpec-solution.ndjson
+con-ron   TargetSpec-solution.ndjson
+\end{lstlisting}
+
+\paragraph{Four-Phase Execution Sequence and Acceptance Gates.}
+\begin{enumerate}
+  \setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \textbf{Phase 1 (Pin \& Diff)}: Pin \texttt{25d68c071b48}, \texttt{6d4b1f31}, and Sutherland's \texttt{SHA256SUMS}; verify \texttt{BSD.lean} vs.\ \code{FormalConjectures} and archive \texttt{lean/docs/386.md} exclusions.
+  \item \textbf{Phase 2 (Registry \& \texttt{/openai} Sync)}: Confirm zero \texttt{/browse} ID collisions for the 5 new sheets; ingest Family 386 (\texttt{752} $\to$ \texttt{756}) and refresh \texttt{OpenAI.tex}.
+  \item \textbf{Phase 3 (Authoring \& Upgrades)}: Produce the 13 upgraded sheets (Workstream A) and 5 new companions (Workstream C) with standard sidecar metadata, explicit non-import disclaimers, and $(K,F,I)$ tags.
+  \item \textbf{Phase 4 (Verification Pass)}: Execute two-pass \texttt{pdflatex}/\texttt{lualatex} builds (0 errors, 0 unresolved references), run \texttt{mutation\_check}-style fault injection on the citation/dependency DAG, and verify zero back-edges into standing QG/conical problem locks (\texttt{BAR\_INCREMENT = 0}).
+\end{enumerate}
+
+%======================================================================
+\begin{thebibliography}{99}
+%======================================================================
+
+\bibitem{SutherlandBSD2026}
+A.~Sutherland (MIT, with Claude Code),
+\emph{Lean exports of OpenAI's proofs of weak BSD and related results},
+verification page, exports, comparator configs, and explorer tests, updated 2026-12-20 22:42 UTC,
+\url{https://math.mit.edu/~drew/openai-bsd/}.
+
+\bibitem{OpenAIMath2026}
+OpenAI,
+\emph{openai/math} repository, commit \code{25d68c071b4859f800ddbe07a3d51f37830104d2} (Scope Document / Family 386, \texttt{OAI.NumberTheory.BSD.WeakBSD}, \texttt{ComparatorChallenges/*.lean}),
+[https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2].
+
+\bibitem{FormalConjecturesBSD2026}
+Google DeepMind,
+\emph{FormalConjectures/Millennium/BSD.lean} and \emph{FormalConjectures/Wikipedia/HasseWeil.lean},
+commit \texttt{6d4b1f312c615f635929deee443bc13ca01d6110} (15 Dec 2026),
+[https://github.com/google-deepmind/formal-conjectures/blob/6d4b1f312c615f635929deee443bc13ca01d6110/FormalConjectures/Millennium/BSD.lean].
+
+\bibitem{McCarthyBSD2026}
+J.~McCarthy,
+\emph{BSD compile check: Independent build and check of the five challenge files of scope document 386},
+20 Dec 2026,
+\url{https://jackmccarthy.org/bsd-check}.
+
+\bibitem{DelegateBSD2026}
+Delegate Technical Audit,
+\emph{OpenAI's Birch and Swinnerton-Dyer proof, audited},
+21 Dec 2026,
+\url{https://dlgt.io/blog/openai-birch-swinnerton-dyer-lean-audit}.
+
+\bibitem{ERHReplay2026}
+S.~Codeman,
+\emph{OpenAI ERH proof: every Lean check passes, fidelity open},
+13 Dec 2026,
+\url{https://www.samcodeman.com/writing/openai-erh-proof-lean-replay-statement-question}.
+
+\bibitem{ConRonIssue1}
+Lean FRO / \texttt{leanprover/con-ron},
+\emph{Issue \#1: con-ron rejects an axiom-free theorem accepted by Lean, lean4lean and nanoda},
+20 Oct 2026,
+\url{https://github.com/leanprover/con-ron/issues/1}.
+
+\bibitem{LakeComparator2026}
+US Tech Automations,
+\emph{lake comparator and lake check for AI-generated Lean 4.35.0+ proofs},
+9 Dec 2026,
+\url{https://ustechautomations.com/resources/blog/lake-comparator-lean-check-ai-generated-proof}.
+
+\bibitem{HTXBSD2026}
+HTX Insights,
+\emph{OpenAI Claims Breakthrough on BSD Rank Conjecture (Tunnell's criterion and Clay Millennium status)},
+21 Dec 2026,
+\url{https://www.htx.com/en-us/news/openai-claims-breakthrough-on-bsd-rank-conjecture-ai-may-hav-kxqe1WaL/}.
+
+\bibitem{EnterGrokBrowse}
+N.~Cheung,
+\emph{Enter Calculus Companion: Registered Manuscripts (\texttt{/browse}, \texttt{/openai}, \texttt{/problems}, \texttt{/riemann})},
+including \texttt{Math08-A}, \texttt{Oai384-A}, \texttt{Oai003-GRH-Audit-A}, \texttt{Oai029-Artin-Audit-A}, \code{Oai014-015-023-203-AutoDVR-Lean-A}, \texttt{Oai277-C}, \texttt{Oai279-A}, \texttt{Oai283-A}, \texttt{FP-Fidelity-Comparator-0}, \texttt{FP-Meta-Ledger-0}, \texttt{Enter-Formal-Hygiene-A}, \texttt{Enter-GRH-Lean-Interface-A}, \code{Enter-VPVNP-Lean-Comparator-Refresh-A}, \texttt{Enter-Core-Formal-Bridge-0}, \texttt{X-Kernel-Lean-0}, and \texttt{I-Lean-A},
+\url{https://enter.grok.me/browse}.
+
+\end{thebibliography}
+
+\end{document}
